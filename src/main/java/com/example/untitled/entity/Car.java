@@ -6,12 +6,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
+@Table (name = "car")
 public class Car {
 
     @Id
@@ -24,7 +26,7 @@ public class Car {
     private String vin;
     private String color;
     private String number;
-    @OneToMany
-    private AutoPart autoPart;
+    @OneToMany(mappedBy = "car", cascade = CascadeType.MERGE)
+    private List<AutoPart> autoPart;
 
 }

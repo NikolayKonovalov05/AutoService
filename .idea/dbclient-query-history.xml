@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DbClientQueryHistory">
+    <option name="consoles">
+      <list>
+        <ConsoleHistory>
+          <option name="consoleKey" value="$APPLICATION_CONFIG_DIR$/dbclient.consoles/e2335937-05cf-4090-8fc7-4d1db0de1674/.dbclient-v2-a942b37ccfaf5a813b1432caa209a43b9d144e47ad0de1549c289c253e556cd5/console_2.sql" />
+          <option name="entries">
+            <list>
+              <HistoryEntryRecord>
+                <option name="connectionName" value="Postgres Connection" />
+                <option name="databaseName" value="postgres" />
+                <option name="epochMillis" value="1796744242724" />
+                <option name="executionTimeMs" value="79" />
+                <option name="sql" value="CREATE TABLE users (&#10;    id        UUID PRIMARY KEY DEFAULT gen_random_uuid(),&#10;    name      VARCHAR(255),&#10;    surname   VARCHAR(255),&#10;    otchestvo VARCHAR(255)&#10;)" />
+                <option name="id" value="0aeeb906-f66b-40e7-8545-e056e6df9adf" />
+              </HistoryEntryRecord>
+            </list>
+          </option>
+        </ConsoleHistory>
+        <ConsoleHistory>
+          <option name="consoleKey" value="$APPLICATION_CONFIG_DIR$/dbclient.consoles/e2335937-05cf-4090-8fc7-4d1db0de1674/.dbclient-v2-a942b37ccfaf5a813b1432caa209a43b9d144e47ad0de1549c289c253e556cd5/console_3.sql" />
+          <option name="entries">
+            <list>
+              <HistoryEntryRecord>
+                <option name="connectionName" value="Postgres Connection" />
+                <option name="databaseName" value="postgres" />
+                <option name="epochMillis" value="1796748783831" />
+                <option name="executionTimeMs" value="37" />
+                <option name="sql" value="CREATE TABLE auto_parts (&#10;    id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),&#10;    car_id UUID,&#10;    name   VARCHAR(255),&#10;    price  INTEGER,&#10;    CONSTRAINT fk_auto_part_car FOREIGN KEY (car_id) REFERENCES cars (id)&#10;)" />
+                <option name="status" value="ERROR" />
+                <option name="id" value="ed35ac98-f469-42e1-94ab-47cd1114d5f0" />
+              </HistoryEntryRecord>
+              <HistoryEntryRecord>
+                <option name="connectionName" value="Postgres Connection" />
+                <option name="databaseName" value="postgres" />
+                <option name="epochMillis" value="1796748771039" />
+                <option name="executionTimeMs" value="54" />
+                <option name="sql" value="CREATE TABLE auto_part (&#10;    id     UUID PRIMARY KEY DEFAULT gen_random_uuid(),&#10;    car_id UUID,&#10;    name   VARCHAR(255),&#10;    price  INTEGER,&#10;    CONSTRAINT fk_auto_part_car FOREIGN KEY (car_id) REFERENCES cars (id)&#10;)" />
+                <option name="status" value="ERROR" />
+                <option name="id" value="491d6158-7c34-4d0c-8b0f-cc85352d02b4" />
+              </HistoryEntryRecord>
+            </list>
+          </option>
+        </ConsoleHistory>
+      </list>
+    </option>
+  </component>
+</project>

@@ -13,7 +13,7 @@ public class UserDefaultMapper {
         User user = new User();
         user.setName(userRequest.getName());
         user.setSurname(userRequest.getSurname());
-        user.setCar(userRequest.getCar());
+        user.setOtchestvo(userRequest.getOtchestvo());
         return user;
     }
 
