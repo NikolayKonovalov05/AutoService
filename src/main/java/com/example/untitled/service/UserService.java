@@ -3,10 +3,9 @@ package com.example.untitled.service;
 import com.example.untitled.dto.UserRequest;
 import com.example.untitled.dto.UserResponse;
 import com.example.untitled.entity.User;
-import com.example.untitled.exception.UserNotFoundException;
+import com.example.untitled.exception.custom.UserNotFoundException;
 import com.example.untitled.mapper.UserDefaultMapper;
 import com.example.untitled.repository.UserRepository;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,7 +13,6 @@ import java.util.UUID;
 
 
 @Service
-@Slf4j
 public class UserService {
 
     private final UserRepository userRepository;
@@ -44,8 +42,8 @@ public class UserService {
         if(userRequest.getOtchestvo() != null) {
             user.setOtchestvo(userRequest.getOtchestvo());
         }
-        if(userRequest.getCar() != null) {
-            user.setCar(userRequest.getCar());
+        if(userRequest.getAuto() != null) {
+            user.setAuto(userRequest.getAuto());
         }
         userRepository.save(user);
        return userMapper.userToUserResponse(user);

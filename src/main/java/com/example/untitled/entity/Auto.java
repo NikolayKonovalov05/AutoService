@@ -13,8 +13,8 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table (name = "car")
-public class Car {
+@Table (name = "auto")
+public class Auto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -23,10 +23,9 @@ public class Car {
     @JoinColumn(name = "human_id")
     private User user;
     private String brand;
-    private String vin;
     private String color;
-    private String number;
-    @OneToMany(mappedBy = "car", cascade = CascadeType.MERGE)
+    private String gosnumber;
+    @OneToMany(mappedBy = "auto", cascade = CascadeType.MERGE)
     private List<AutoPart> autoPart;
 
 }

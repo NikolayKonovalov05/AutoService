@@ -1,4 +1,4 @@
-package com.example.untitled.controller;
+package com.example.untitled.dto;
 
 
 import lombok.Getter;

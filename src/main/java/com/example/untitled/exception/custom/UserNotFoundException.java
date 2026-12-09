@@ -1,4 +1,4 @@
-package com.example.untitled.exception;
+package com.example.untitled.exception.custom;
 
 public class UserNotFoundException extends RuntimeException {
 

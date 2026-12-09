@@ -9,7 +9,7 @@
           <option name="databaseId" value="postgres" />
           <option name="databaseName" value="postgres" />
           <option name="schemaName" value="public" />
-          <option name="tableName" value="car" />
+          <option name="tableName" value="auto" />
         </Entry>
         <Entry>
           <option name="connectionId" value="e2335937-05cf-4090-8fc7-4d1db0de1674" />

@@ -1,6 +1,6 @@
 package com.example.untitled.dto;
 
-import com.example.untitled.entity.Car;
+import com.example.untitled.entity.Auto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,7 +12,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class AutoPartResponse {
 
-    private Car car;
+    private Auto auto;
     private String name;
     private Integer price;
 }

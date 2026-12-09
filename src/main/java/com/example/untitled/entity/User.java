@@ -22,6 +22,6 @@ public class User {
     private String surname;
     private String otchestvo;
     @OneToMany(mappedBy = "user", cascade = CascadeType.MERGE)
-    private List<Car> car;
+    private List<Auto> auto;
 
 }

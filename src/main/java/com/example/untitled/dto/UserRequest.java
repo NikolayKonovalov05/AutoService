@@ -1,9 +1,8 @@
 package com.example.untitled.dto;
 
 
-import com.example.untitled.entity.Car;
+import com.example.untitled.entity.Auto;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Null;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,5 +22,5 @@ public class UserRequest {
     private String surname;
     @NotNull
     private String otchestvo;
-    private List<Car> car;
+    private List<Auto> auto;
 }

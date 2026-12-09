@@ -19,7 +19,7 @@ public class AutoPart {
     private UUID id;
     @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "car_id")
-    private Car car;
+    private Auto auto;
     private String name;
     private Integer price;
 }

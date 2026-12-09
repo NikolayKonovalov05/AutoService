@@ -1,6 +1,6 @@
 package com.example.untitled.dto;
 
-import com.example.untitled.entity.Car;
+import com.example.untitled.entity.Auto;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,5 +16,5 @@ public class UserResponse {
 
     private String name;
     private String surname;
-    private List<Car> car;
+    private List<Auto> auto;
 }
