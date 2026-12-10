@@ -1,10 +1,12 @@
 package com.example.untitled.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,7 +23,17 @@ public class User {
     private String name;
     private String surname;
     private String otchestvo;
-    @OneToMany(mappedBy = "user", cascade = CascadeType.MERGE)
-    private List<Auto> auto;
+    @JsonIgnore
+    @OneToMany(mappedBy = "user",cascade = CascadeType.PERSIST)
+    private List<Auto> auto = new ArrayList<>();
 
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", otchestvo='" + otchestvo + '\'' +
+                '}';
+    }
 }

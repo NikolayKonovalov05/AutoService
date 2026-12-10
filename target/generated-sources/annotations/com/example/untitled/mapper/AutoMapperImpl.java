@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-12-09T19:03:06+0300",
+    date = "2026-12-09T22:26:31+0300",
     comments = "version: 1.6.2, compiler: javac, environment: Java 17.0.1 (Oracle Corporation)"
 )
 @Component
@@ -40,7 +40,6 @@ public class AutoMapperImpl implements AutoMapper {
 
         Auto auto = new Auto();
 
-        auto.setUser( AutoRequest.getUser() );
         auto.setBrand( AutoRequest.getBrand() );
         auto.setColor( AutoRequest.getColor() );
         auto.setGosnumber( AutoRequest.getGosnumber() );

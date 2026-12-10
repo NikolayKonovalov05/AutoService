@@ -1,15 +1,13 @@
 package com.example.untitled.dto;
 
 import com.example.untitled.entity.User;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class AutoResponse {
 
     private User user;

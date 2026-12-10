@@ -1,5 +1,6 @@
 package com.example.untitled.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,9 +18,19 @@ public class AutoPart {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "car_id")
+    @ManyToOne
+    @JoinColumn(name = "auto_id")
+    @JsonIgnore
     private Auto auto;
     private String name;
     private Integer price;
+
+    @Override
+    public String toString() {
+        return "AutoPart{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                '}';
+    }
 }
