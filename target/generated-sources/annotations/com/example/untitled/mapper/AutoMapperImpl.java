@@ -2,6 +2,7 @@ package com.example.untitled.mapper;
 
 import com.example.untitled.dto.AutoRequest;
 import com.example.untitled.dto.AutoResponse;
+import com.example.untitled.dto.AutoUpdateResponse;
 import com.example.untitled.entity.Auto;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-12-09T22:26:31+0300",
+    date = "2026-12-10T19:26:23+0300",
     comments = "version: 1.6.2, compiler: javac, environment: Java 17.0.1 (Oracle Corporation)"
 )
 @Component
@@ -45,6 +46,21 @@ public class AutoMapperImpl implements AutoMapper {
         auto.setGosnumber( AutoRequest.getGosnumber() );
 
         return auto;
+    }
+
+    @Override
+    public AutoUpdateResponse mapperAutoUpdateRequest(Auto auto) {
+        if ( auto == null ) {
+            return null;
+        }
+
+        AutoUpdateResponse autoUpdateResponse = new AutoUpdateResponse();
+
+        autoUpdateResponse.setBrand( auto.getBrand() );
+        autoUpdateResponse.setColor( auto.getColor() );
+        autoUpdateResponse.setGosnumber( auto.getGosnumber() );
+
+        return autoUpdateResponse;
     }
 
     @Override

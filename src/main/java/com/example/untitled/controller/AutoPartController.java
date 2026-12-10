@@ -48,8 +48,15 @@ public class AutoPartController {
         return ResponseEntity.ok(autoPartResponse);
     }
 
-    @DeleteMapping("/autopart{id}")
+    @GetMapping("/orderautopart")
+    public ResponseEntity<AutoPartResponse> orderByeAutoPart (@RequestParam String name,
+                                              @RequestParam String brand) {
+        AutoPartResponse autoPartResponse = autoPartService.orderByeAutoPart(name,brand);
+        log.info("Оформлен заказ на покупку автозапчасти: {}", autoPartResponse);
+        return ResponseEntity.ok(autoPartResponse);
+    }
 
+    @DeleteMapping("/autopart{id}")
     public void deleteAutoPart (@PathVariable UUID id) {
         autoPartService.deleteAutoPart(id);
         log.info("Удалена автозапчасть: {}", id);

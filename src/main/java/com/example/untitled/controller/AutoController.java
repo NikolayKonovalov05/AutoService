@@ -2,6 +2,7 @@ package com.example.untitled.controller;
 
 import com.example.untitled.dto.AutoRequest;
 import com.example.untitled.dto.AutoResponse;
+import com.example.untitled.dto.AutoUpdateResponse;
 import com.example.untitled.service.AutoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,9 +42,9 @@ public class AutoController {
     }
 
     @PutMapping("/auto{id}")
-    public ResponseEntity<AutoResponse> updateAuto (@RequestBody AutoRequest autoRequest,
-                                                    @PathVariable UUID id) {
-        AutoResponse autoResponse = autoService.updateAuto(autoRequest,id);
+    public ResponseEntity<AutoUpdateResponse> updateAuto (@RequestBody AutoRequest autoRequest,
+                                                                   @PathVariable UUID id) {
+        AutoUpdateResponse autoResponse = autoService.updateAuto(autoRequest,id);
         log.info("Изменены данные автомобиля с id = {}, {}",id,autoResponse);
         return ResponseEntity.ok(autoResponse);
     }

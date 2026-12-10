@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -24,7 +25,6 @@ public class AutoPartService {
 
     private final AutoPartRepository autoPartRepository;
     private final AutoPartMapper autoPartMapper;
-
     private final AutoRepository autoRepository;
 
     @Transactional
@@ -63,6 +63,11 @@ public class AutoPartService {
         autoPart.setName(autoPartRequest.getName());
         autoPart.setPrice(autoPartRequest.getPrice());
         return autoPartMapper.autoPartResponse(autoPart);
+    }
+
+    public AutoPartResponse orderByeAutoPart (String name, String brand) {
+       AutoPart autoPart = autoPartRepository.findByNameAutoPart(name,brand);
+       return autoPartMapper.autoPartResponse(autoPart);
     }
 
     public void deleteAutoPart(UUID id) {

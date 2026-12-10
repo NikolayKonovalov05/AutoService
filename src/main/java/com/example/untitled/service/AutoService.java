@@ -2,6 +2,7 @@ package com.example.untitled.service;
 
 import com.example.untitled.dto.AutoRequest;
 import com.example.untitled.dto.AutoResponse;
+import com.example.untitled.dto.AutoUpdateResponse;
 import com.example.untitled.entity.Auto;
 import com.example.untitled.entity.User;
 import com.example.untitled.exception.custom.AutoNotFoundException;
@@ -48,7 +49,7 @@ public class AutoService {
         return autoMapper.mapperAutoListToAutoResponseList(list);
     }
 
-    public AutoResponse updateAuto(AutoRequest autoRequest, UUID id) {
+    public AutoUpdateResponse updateAuto(AutoRequest autoRequest, UUID id) {
         Auto auto = autoRepository
                 .findById(id)
                 .orElseThrow(() -> new AutoNotFoundException("Автомобиль с данным " + id + "не найден"));
@@ -56,7 +57,7 @@ public class AutoService {
         auto.setColor(autoRequest.getColor());
         auto.setGosnumber(autoRequest.getGosnumber());
         Auto updateAuto = autoRepository.save(auto);
-        return autoMapper.mapperAutoToAutoResponse(updateAuto);
+        return autoMapper.mapperAutoUpdateRequest(updateAuto);
     }
 
     public void deleteAuto(UUID id) {
