@@ -15,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -26,6 +25,7 @@ public class AutoPartService {
     private final AutoPartRepository autoPartRepository;
     private final AutoPartMapper autoPartMapper;
     private final AutoRepository autoRepository;
+    private final KafkaService kafkaService;
 
     @Transactional
     public AutoPartResponse createAutoPart(AutoPartRequest autoPartRequest) {
@@ -67,7 +67,9 @@ public class AutoPartService {
 
     public AutoPartResponse orderByeAutoPart (String name, String brand) {
        AutoPart autoPart = autoPartRepository.findByNameAutoPart(name,brand);
-       return autoPartMapper.autoPartResponse(autoPart);
+       AutoPartResponse autoPartResponse = autoPartMapper.autoPartResponse(autoPart);
+       kafkaService.send("1", autoPartResponse);
+       return autoPartResponse;
     }
 
     public void deleteAutoPart(UUID id) {
