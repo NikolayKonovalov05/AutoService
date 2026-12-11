@@ -5,6 +5,8 @@ import com.example.untitled.dto.UserResponse;
 import com.example.untitled.entity.User;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class UserDefaultMapper {
 
@@ -15,6 +17,7 @@ public class UserDefaultMapper {
         user.setSurname(userRequest.getSurname());
         user.setOtchestvo(userRequest.getOtchestvo());
         user.setAuto(userRequest.getAuto());
+        user.setMobileNumber(userRequest.getMobileNumber());
         return user;
     }
 
@@ -24,6 +27,11 @@ public class UserDefaultMapper {
         userResponse.setName(user.getName());
         userResponse.setSurname(user.getSurname());
         userResponse.setAuto(user.getAuto());
+        userResponse.setMobileNumber(user.getMobileNumber());
         return userResponse;
+    }
+
+    public List<UserResponse> userResponseList (List<User> userList) {
+       return userList.stream().map(this::userToUserResponse).toList();
     }
 }

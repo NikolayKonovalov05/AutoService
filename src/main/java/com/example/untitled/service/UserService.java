@@ -23,10 +23,10 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public User saveHuman(UserRequest userRequest) {
+    public UserResponse saveHuman(UserRequest userRequest) {
         User user = userMapper.userRequestToUser(userRequest);
         User saveuser = userRepository.save(user);
-        return saveuser;
+        return userMapper.userToUserResponse(saveuser);
     }
 
     public UserResponse updateHuman(UserRequest userRequest, UUID id) {
@@ -45,6 +45,9 @@ public class UserService {
         if(userRequest.getAuto() != null) {
             user.setAuto(userRequest.getAuto());
         }
+        if(userRequest.getMobileNumber()!= null) {
+            user.setMobileNumber(userRequest.getMobileNumber());
+        }
         userRepository.save(user);
        return userMapper.userToUserResponse(user);
     }
@@ -57,9 +60,10 @@ public class UserService {
         return userMapper.userToUserResponse(user);
     }
 
-    public List<User> findAllUsers() {
+    public List<UserResponse> findAllUsers() {
 
-        return userRepository.findAll();
+        List<User> userList = userRepository.findAll();
+        return userMapper.userResponseList(userList);
     }
 
     public void deleteUser(UUID id) {

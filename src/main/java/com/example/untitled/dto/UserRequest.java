@@ -22,5 +22,7 @@ public class UserRequest {
     private String surname;
     @NotNull
     private String otchestvo;
+
+    private String mobileNumber;
     private List<Auto> auto;
 }

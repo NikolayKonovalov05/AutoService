@@ -23,6 +23,7 @@ public class User {
     private String name;
     private String surname;
     private String otchestvo;
+    private String mobileNumber;
     @JsonIgnore
     @OneToMany(mappedBy = "user",cascade = CascadeType.PERSIST)
     private List<Auto> auto = new ArrayList<>();
@@ -30,10 +31,12 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "id=" + id +
+                "auto=" + auto +
+                ", id=" + id +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
                 ", otchestvo='" + otchestvo + '\'' +
+                ", mobileNumber='" + mobileNumber + '\'' +
                 '}';
     }
 }

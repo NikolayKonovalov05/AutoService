@@ -6,6 +6,7 @@ import com.example.untitled.entity.User;
 import com.example.untitled.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,31 +22,37 @@ public class UserController {
 
     @PostMapping("/user")
 
-    public User createUser(@RequestBody UserRequest userRequest) {
-
-        User user = userService.saveHuman(userRequest);
-        return user;
+    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest userRequest) {
+        UserResponse user = userService.saveHuman(userRequest);
+        log.info("Создан пользователь: {}", user);
+        return ResponseEntity.ok(user);
     }
 
     @GetMapping("/user{id}")
 
-    public UserResponse getUser(@PathVariable UUID id) {
+    public ResponseEntity<UserResponse> getUser(@PathVariable UUID id) {
 
-        return userService.findByIdUser(id);
+        UserResponse userResponse = userService.findByIdUser(id);
+        log.info("Получен пользователь с id: {}, {} ",id, userResponse);
+        return ResponseEntity.ok(userResponse);
     }
 
     @PutMapping("/user{id}")
 
-    public UserResponse updateUser(@PathVariable UUID id, @RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @RequestBody UserRequest userRequest) {
 
-        return userService.updateHuman(userRequest, id);
+        UserResponse userResponse = userService.updateHuman(userRequest,id);
+        log.info("Изменен пользователь: {} ", userResponse);
+        return  ResponseEntity.ok(userResponse);
     }
 
     @GetMapping("/users")
 
-    public List<User> getAllUsers() {
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
 
-        return userService.findAllUsers();
+        List<UserResponse> userResponses = userService.findAllUsers();
+        log.info("Получены все пользователи: {}", userResponses);
+        return  ResponseEntity.ok(userResponses);
     }
 
     @DeleteMapping("/user{id}")

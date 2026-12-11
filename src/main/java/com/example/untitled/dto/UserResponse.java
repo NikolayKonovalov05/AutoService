@@ -16,5 +16,16 @@ public class UserResponse {
 
     private String name;
     private String surname;
+    private String mobileNumber;
     private List<Auto> auto;
+
+    @Override
+    public String toString() {
+        return "UserResponse{" +
+                "name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", mobileNumber='" + mobileNumber + '\'' +
+                ", auto=" + auto +
+                '}';
+    }
 }
