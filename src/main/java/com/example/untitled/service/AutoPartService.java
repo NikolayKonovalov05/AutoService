@@ -7,6 +7,7 @@ import com.example.untitled.entity.Auto;
 import com.example.untitled.entity.AutoPart;
 import com.example.untitled.exception.custom.AutoNotFoundException;
 import com.example.untitled.exception.custom.AutoPartNotFoundException;
+import com.example.untitled.kafka.KafkaService;
 import com.example.untitled.mapper.AutoPartMapper;
 import com.example.untitled.repository.AutoPartRepository;
 import com.example.untitled.repository.AutoRepository;

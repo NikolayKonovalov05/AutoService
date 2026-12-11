@@ -1,5 +1,6 @@
 package com.example.untitled.service;
 
+import com.example.untitled.dto.UserMobNumberResponse;
 import com.example.untitled.dto.UserRequest;
 import com.example.untitled.dto.UserResponse;
 import com.example.untitled.entity.User;
@@ -64,6 +65,16 @@ public class UserService {
 
         List<User> userList = userRepository.findAll();
         return userMapper.userResponseList(userList);
+    }
+
+    public UserMobNumberResponse findByIdUserMobNumber(UUID id) {
+
+        User user = userRepository.findById(id).orElseThrow(() -> new UserNotFoundException("Пользователь с указанным " + id + " не найден"));
+        UserMobNumberResponse userMobNumberResponse = new UserMobNumberResponse();
+        userMobNumberResponse.setUserId(user.getId());
+        userMobNumberResponse.setName(user.getName());
+        userMobNumberResponse.setMobileNumber(user.getMobileNumber());
+        return userMobNumberResponse;
     }
 
     public void deleteUser(UUID id) {

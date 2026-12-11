@@ -4,6 +4,7 @@ import com.example.untitled.exception.custom.UserNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -27,6 +28,13 @@ public class GlobalExceptionHandler {
 
         log.error(exception.getMessage());
         return ResponseEntity.status(404).body(errorDto.userError(exception));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorDto> IncorrectBLRMobileNumber(MethodArgumentNotValidException exception) {
+
+        log.error(exception.getMessage());
+        return ResponseEntity.status(400).body(errorDto.methodArgumentNotValid(exception));
     }
 
 

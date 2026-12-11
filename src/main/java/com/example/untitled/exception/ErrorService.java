@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.time.LocalDateTime;
 
@@ -20,7 +21,7 @@ public class ErrorService {
 
     public ErrorDto totalError(Exception exception) {
 
-        errorDto.setType(exception.getCause().getClass().getSimpleName());
+        errorDto.setType(exception.getClass().getSimpleName());
         errorDto.setMessage(exception.getMessage());
         errorDto.setLocalDateTime(LocalDateTime.now());
         errorDto.setCode(500);
@@ -33,6 +34,15 @@ public class ErrorService {
         errorDto.setMessage(userNotFoundException.getMessage());
         errorDto.setLocalDateTime(LocalDateTime.now());
         errorDto.setCode(404);
+        return errorDto;
+    }
+
+    public ErrorDto methodArgumentNotValid(MethodArgumentNotValidException exception) {
+
+        errorDto.setType("MethodArgumentNotValidException");
+        errorDto.setMessage(exception.getMessage());
+        errorDto.setLocalDateTime(LocalDateTime.now());
+        errorDto.setCode(400);
         return errorDto;
     }
 }

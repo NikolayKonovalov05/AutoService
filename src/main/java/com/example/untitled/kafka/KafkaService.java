@@ -1,4 +1,4 @@
-package com.example.untitled.service;
+package com.example.untitled.kafka;
 
 import com.example.untitled.dto.AutoPartResponse;
 import org.springframework.kafka.core.KafkaTemplate;

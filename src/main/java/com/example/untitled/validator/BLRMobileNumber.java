@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 @Target(value = ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = CustomValidatorMobileNumber.class)
-public @interface AnnotMobileNumber {
+public @interface BLRMobileNumber {
     String message() default "Некорректный номер телефона";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};

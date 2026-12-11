@@ -2,8 +2,8 @@ package com.example.untitled.controller;
 
 import com.example.untitled.dto.UserRequest;
 import com.example.untitled.dto.UserResponse;
-import com.example.untitled.entity.User;
 import com.example.untitled.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +22,7 @@ public class UserController {
 
     @PostMapping("/user")
 
-    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest userRequest) {
         UserResponse user = userService.saveHuman(userRequest);
         log.info("Создан пользователь: {}", user);
         return ResponseEntity.ok(user);
@@ -39,7 +39,7 @@ public class UserController {
 
     @PutMapping("/user{id}")
 
-    public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @RequestBody @Valid UserRequest userRequest) {
 
         UserResponse userResponse = userService.updateHuman(userRequest,id);
         log.info("Изменен пользователь: {} ", userResponse);
@@ -54,6 +54,7 @@ public class UserController {
         log.info("Получены все пользователи: {}", userResponses);
         return  ResponseEntity.ok(userResponses);
     }
+
 
     @DeleteMapping("/user{id}")
 

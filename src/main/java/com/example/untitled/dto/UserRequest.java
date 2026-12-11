@@ -2,6 +2,7 @@ package com.example.untitled.dto;
 
 
 import com.example.untitled.entity.Auto;
+import com.example.untitled.validator.BLRMobileNumber;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +23,7 @@ public class UserRequest {
     private String surname;
     @NotNull
     private String otchestvo;
-
+    @BLRMobileNumber
     private String mobileNumber;
     private List<Auto> auto;
 }
