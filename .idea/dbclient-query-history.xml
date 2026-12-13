@@ -43,6 +43,21 @@
             </list>
           </option>
         </ConsoleHistory>
+        <ConsoleHistory>
+          <option name="consoleKey" value="$APPLICATION_CONFIG_DIR$/dbclient.consoles/e2335937-05cf-4090-8fc7-4d1db0de1674/.dbclient-v2-a942b37ccfaf5a813b1432caa209a43b9d144e47ad0de1549c289c253e556cd5/console_4.sql" />
+          <option name="entries">
+            <list>
+              <HistoryEntryRecord>
+                <option name="connectionName" value="Postgres Connection" />
+                <option name="databaseName" value="postgres" />
+                <option name="epochMillis" value="1797187075604" />
+                <option name="executionTimeMs" value="40" />
+                <option name="sql" value="DROP TABLE auto,auto_part,car,notification,users" />
+                <option name="id" value="2e6a8389-d43e-47be-8449-cec4239616e9" />
+              </HistoryEntryRecord>
+            </list>
+          </option>
+        </ConsoleHistory>
       </list>
     </option>
   </component>
