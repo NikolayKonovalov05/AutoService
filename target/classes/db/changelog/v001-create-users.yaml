@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 001-create-users
-      author: ваш_логин
+      author: Konovalov
       changes:
         - createTable:
             tableName: users

@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 002-create-auto
-      author: ваш_логин
+      author: Konovalov
       changes:
         - createTable:
             tableName: auto

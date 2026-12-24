@@ -5,3 +5,5 @@ databaseChangeLog:
       file: db/changelog/v002-create-auto.yaml
   - include:
       file: db/changelog/v003-create-auto-part.yaml
+  - include:
+      file: db/changelog/v004-create-userauth.yaml
