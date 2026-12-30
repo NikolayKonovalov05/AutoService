@@ -34,23 +34,23 @@ public class UserService {
         User user = userRepository
                 .findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Пользователь с указанным " + id + " не найден"));
-        if(userRequest.getName() != null) {
+        if (userRequest.getName() != null) {
             user.setName(userRequest.getName());
         }
-        if(userRequest.getSurname() != null) {
+        if (userRequest.getSurname() != null) {
             user.setSurname(userRequest.getSurname());
         }
-        if(userRequest.getOtchestvo() != null) {
+        if (userRequest.getOtchestvo() != null) {
             user.setOtchestvo(userRequest.getOtchestvo());
         }
-        if(userRequest.getAuto() != null) {
+        if (userRequest.getAuto() != null) {
             user.setAuto(userRequest.getAuto());
         }
-        if(userRequest.getMobileNumber()!= null) {
+        if (userRequest.getMobileNumber() != null) {
             user.setMobileNumber(userRequest.getMobileNumber());
         }
         userRepository.save(user);
-       return userMapper.userToUserResponse(user);
+        return userMapper.userToUserResponse(user);
     }
 
     public UserResponse findByIdUser(UUID id) {

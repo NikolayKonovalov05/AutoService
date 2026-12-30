@@ -33,7 +33,7 @@ public class UserController {
     public ResponseEntity<UserResponse> getUser(@PathVariable UUID id) {
 
         UserResponse userResponse = userService.findByIdUser(id);
-        log.info("Получен пользователь с id: {}, {} ",id, userResponse);
+        log.info("Получен пользователь с id: {}, {} ", id, userResponse);
         return ResponseEntity.ok(userResponse);
     }
 
@@ -41,9 +41,9 @@ public class UserController {
 
     public ResponseEntity<UserResponse> updateUser(@PathVariable UUID id, @RequestBody @Valid UserRequest userRequest) {
 
-        UserResponse userResponse = userService.updateHuman(userRequest,id);
+        UserResponse userResponse = userService.updateHuman(userRequest, id);
         log.info("Изменен пользователь: {} ", userResponse);
-        return  ResponseEntity.ok(userResponse);
+        return ResponseEntity.ok(userResponse);
     }
 
     @GetMapping("/users")
@@ -52,7 +52,7 @@ public class UserController {
 
         List<UserResponse> userResponses = userService.findAllUsers();
         log.info("Получены все пользователи: {}", userResponses);
-        return  ResponseEntity.ok(userResponses);
+        return ResponseEntity.ok(userResponses);
     }
 
 

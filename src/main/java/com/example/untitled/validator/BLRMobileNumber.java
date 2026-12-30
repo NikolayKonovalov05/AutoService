@@ -13,6 +13,8 @@ import java.lang.annotation.Target;
 @Constraint(validatedBy = CustomValidatorMobileNumber.class)
 public @interface BLRMobileNumber {
     String message() default "Некорректный номер телефона";
+
     Class<?>[] groups() default {};
+
     Class<? extends Payload>[] payload() default {};
 }

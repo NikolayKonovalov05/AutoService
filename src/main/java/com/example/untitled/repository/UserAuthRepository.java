@@ -7,8 +7,8 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
-public interface UserAuthRepository extends JpaRepository <UserAuth, Long> {
+public interface UserAuthRepository extends JpaRepository<UserAuth, Long> {
 
     @Query(nativeQuery = true, value = "SELECT * FROM usersauth WHERE username = :name")
-    Optional<UserAuth> findByUsername (@Param("name") String name);
+    Optional<UserAuth> findByUsername(@Param("name") String name);
 }

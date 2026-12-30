@@ -1,6 +1,5 @@
 package com.example.untitled.security;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -20,7 +19,7 @@ public class ConfigurationSecurity {
 
     private final JwtAuthenticationFilter jwtFilter;
 
-    public ConfigurationSecurity (JwtAuthenticationFilter jwtFilter) {
+    public ConfigurationSecurity(JwtAuthenticationFilter jwtFilter) {
         this.jwtFilter = jwtFilter;
     }
 

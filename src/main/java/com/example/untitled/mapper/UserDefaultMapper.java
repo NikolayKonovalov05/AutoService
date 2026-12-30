@@ -10,7 +10,7 @@ import java.util.List;
 @Component
 public class UserDefaultMapper {
 
-    public User userRequestToUser (UserRequest userRequest) {
+    public User userRequestToUser(UserRequest userRequest) {
 
         User user = new User();
         user.setName(userRequest.getName());
@@ -21,7 +21,7 @@ public class UserDefaultMapper {
         return user;
     }
 
-    public UserResponse userToUserResponse (User user) {
+    public UserResponse userToUserResponse(User user) {
 
         UserResponse userResponse = new UserResponse();
         userResponse.setName(user.getName());
@@ -31,7 +31,7 @@ public class UserDefaultMapper {
         return userResponse;
     }
 
-    public List<UserResponse> userResponseList (List<User> userList) {
-       return userList.stream().map(this::userToUserResponse).toList();
+    public List<UserResponse> userResponseList(List<User> userList) {
+        return userList.stream().map(this::userToUserResponse).toList();
     }
 }

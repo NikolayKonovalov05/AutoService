@@ -11,13 +11,13 @@ import java.util.Optional;
 @Mapper(componentModel = "spring")
 public interface AutoPartMapper {
 
-     AutoPart autoPartRequestToAutoPart (AutoPartRequest autoPartRequest);
+    AutoPart autoPartRequestToAutoPart(AutoPartRequest autoPartRequest);
 
-     AutoPartResponse autoPartResponse (Optional<AutoPart> autoPart);
+    AutoPartResponse autoPartResponse(Optional<AutoPart> autoPart);
 
-     AutoPartResponse autoPartResponse (AutoPart autoPart);
+    AutoPartResponse autoPartResponse(AutoPart autoPart);
 
-     List<AutoPartResponse> listAutoPartResponse (List<AutoPart> autoPartList);
+    List<AutoPartResponse> listAutoPartResponse(List<AutoPart> autoPartList);
 
 
 }

@@ -1,6 +1,5 @@
 package com.example.untitled.dto;
 
-import com.example.untitled.entity.User;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

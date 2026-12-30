@@ -20,7 +20,7 @@ import org.springframework.kafka.core.ProducerFactory;
 public class Configurations {
 
     @Bean
-    public NewTopic createNewTopic () {
+    public NewTopic createNewTopic() {
         return TopicBuilder.name("auto.events")
                 .replicas(1)
                 .partitions(3)
@@ -29,7 +29,7 @@ public class Configurations {
 
     @Bean
     public KafkaTemplate<String, AutoPartResponse> kafkaTemplate(ProducerFactory<String,
-                                                                AutoPartResponse> producerFactory) {
+            AutoPartResponse> producerFactory) {
         return new KafkaTemplate<>(producerFactory);
     }
 

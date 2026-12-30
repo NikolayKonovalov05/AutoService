@@ -17,14 +17,14 @@ public class GlobalExceptionHandler {
     private final ErrorService errorDto = new ErrorService();
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDto> exception (Exception exception) {
+    public ResponseEntity<ErrorDto> exception(Exception exception) {
 
         log.error(exception.getMessage());
         return ResponseEntity.status(500).body(errorDto.totalError(exception));
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ErrorDto> userNotFound (UserNotFoundException exception) {
+    public ResponseEntity<ErrorDto> userNotFound(UserNotFoundException exception) {
 
         log.error(exception.getMessage());
         return ResponseEntity.status(404).body(errorDto.userError(exception));
@@ -36,7 +36,6 @@ public class GlobalExceptionHandler {
         log.error(exception.getMessage());
         return ResponseEntity.status(400).body(errorDto.methodArgumentNotValid(exception));
     }
-
 
 
 }

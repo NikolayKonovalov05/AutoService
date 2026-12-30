@@ -22,7 +22,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         UserAuth user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Не найден: " + username));
 
-        return  User.builder()
+        return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
                 .roles(user.getRole())

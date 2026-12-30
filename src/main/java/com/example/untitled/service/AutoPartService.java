@@ -67,11 +67,11 @@ public class AutoPartService {
         return autoPartMapper.autoPartResponse(autoPart);
     }
 
-    public AutoPartResponse orderByeAutoPart (String name, String brand) {
-       Optional<AutoPart> autoPart = autoPartRepository.findByNameAutoPart(name,brand);
-       AutoPartResponse autoPartResponse = autoPartMapper.autoPartResponse(autoPart);
-       kafkaService.send("1", autoPartResponse);
-       return autoPartResponse;
+    public AutoPartResponse orderByeAutoPart(String name, String brand) {
+        Optional<AutoPart> autoPart = autoPartRepository.findByNameAutoPart(name, brand);
+        AutoPartResponse autoPartResponse = autoPartMapper.autoPartResponse(autoPart);
+        kafkaService.send("1", autoPartResponse);
+        return autoPartResponse;
     }
 
     public void deleteAutoPart(UUID id) {

@@ -11,12 +11,12 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface AutoMapper {
 
-     AutoResponse mapperAutoToAutoResponse(Auto auto);
+    AutoResponse mapperAutoToAutoResponse(Auto auto);
 
-     Auto mapperAutoRequestToAuto(AutoRequest AutoRequest);
+    Auto mapperAutoRequestToAuto(AutoRequest AutoRequest);
 
-     AutoUpdateResponse mapperAutoUpdateRequest (Auto auto);
+    AutoUpdateResponse mapperAutoUpdateRequest(Auto auto);
 
-     List<AutoResponse> mapperAutoListToAutoResponseList(List<Auto> autoList);
+    List<AutoResponse> mapperAutoListToAutoResponseList(List<Auto> autoList);
 
 }

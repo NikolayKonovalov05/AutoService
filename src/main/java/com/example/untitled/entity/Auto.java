@@ -14,7 +14,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-@Table (name = "auto")
+@Table(name = "auto")
 public class Auto {
 
     @Id

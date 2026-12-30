@@ -25,7 +25,7 @@ public class User {
     private String otchestvo;
     private String mobileNumber;
     @JsonIgnore
-    @OneToMany(mappedBy = "user",cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
     private List<Auto> auto = new ArrayList<>();
 
     @Override
